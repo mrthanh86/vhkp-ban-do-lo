@@ -95,6 +95,8 @@ document.getElementById('phong-to').onclick = function(){ v.viewport.zoomBy(1.8)
 document.getElementById('thu-nho').onclick = function(){ v.viewport.zoomBy(1/1.8); };
 document.getElementById('toan-canh').onclick = function(){ v.viewport.goHome(); };
 document.getElementById('toan-man').onclick = function(){ v.setFullScreen(!v.isFullPage()); };
+var dau = (location.hash||'').replace('#','');
+if (nguon[dau]) { document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on', x.dataset.ban===dau); }); v.open(nguon[dau]); }
 document.querySelectorAll('.tab').forEach(function(t){
   t.onclick = function(){
     if (t.classList.contains('on')) return;
