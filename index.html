@@ -30,6 +30,9 @@ html,body{height:100%;background:#1C2E22;font-family:'Montserrat',sans-serif;col
 .chan{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#1C2E22;flex-shrink:0}
 .chan p{font-size:12px;color:#B9C4BC;line-height:1.4}
 .chan a{flex-shrink:0;background:#E98166;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 18px;border-radius:30px;white-space:nowrap}
+.cham{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;background:rgba(28,46,34,.25);cursor:pointer}
+.cham span{background:#E98166;color:#fff;font-weight:700;font-size:14px;padding:12px 22px;border-radius:30px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.nhung .cham{display:flex}
 .dang-tai{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5C544C;font-size:14px;z-index:1}
 @media (max-width:600px){.tab{font-size:12px;padding:8px 12px}.chan p{display:none}.chan a{width:100%;text-align:center}}
 </style>
@@ -42,6 +45,7 @@ html,body{height:100%;background:#1C2E22;font-family:'Montserrat',sans-serif;col
     <button class="tab" data-ban="tien-ich">Tiện ích</button>
   </div>
   <div class="vung">
+    <div class="cham" id="cham"><span>Chạm để phóng to từng lô</span></div>
     <div class="dang-tai">Đang tải bản đồ…</div>
     <div id="ban-do"></div>
     <div class="muc-zoom" id="muc-zoom">Toàn cảnh</div>
@@ -59,6 +63,8 @@ html,body{height:100%;background:#1C2E22;font-family:'Montserrat',sans-serif;col
   </div>
 </div>
 <script>
+if (window.self !== window.top) document.body.classList.add("nhung");
+document.getElementById("cham").onclick = function(){ document.body.classList.remove("nhung"); };
 var nguon = {"phan-khu":"tiles/phan-khu.dzi","tong-mat-bang":"tiles/tong-mat-bang.dzi","tien-ich":"tiles/tien-ich.dzi"};
 var v = OpenSeadragon({
   id: "ban-do",
