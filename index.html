@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Bản đồ lô – Vinhomes King Park</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/openseadragon@4.1.1/build/openseadragon/openseadragon.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1C2E22;font-family:'Montserrat',sans-serif;color:#fff;overflow:hidden}
+.khung{display:flex;flex-direction:column;height:100%}
+.tabs{display:flex;gap:6px;padding:10px;background:#1C2E22;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;border:1px solid #4A6553;background:transparent;color:#D7DED9;font:600 13px 'Montserrat',sans-serif;padding:9px 16px;border-radius:30px;cursor:pointer;transition:.25s;white-space:nowrap}
+.tab:hover{border-color:#F7B29E;color:#fff}
+.tab.on{background:#E98166;border-color:#E98166;color:#fff}
+.vung{position:relative;flex:1;min-height:0;background:#F6F1EA}
+#ban-do{position:absolute;inset:0}
+.cong-cu{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:5}
+.cong-cu button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(28,46,34,.88);color:#fff;font:600 20px/1 'Montserrat',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:.2s}
+.cong-cu button:hover{background:#E98166}
+.cong-cu svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+.goi-y{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(28,46,34,.9);padding:16px 22px;border-radius:14px;text-align:center;font-size:14px;line-height:1.6;pointer-events:none;transition:opacity .6s;z-index:4;max-width:80%}
+.goi-y b{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:20px;color:#F7B29E;margin-bottom:4px}
+.goi-y.an{opacity:0}
+.muc-zoom{position:absolute;left:12px;top:12px;background:rgba(28,46,34,.85);font-size:12px;font-weight:600;padding:6px 12px;border-radius:20px;z-index:5}
+.chan{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#1C2E22;flex-shrink:0}
+.chan p{font-size:12px;color:#B9C4BC;line-height:1.4}
+.chan a{flex-shrink:0;background:#E98166;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 18px;border-radius:30px;white-space:nowrap}
+.dang-tai{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5C544C;font-size:14px;z-index:1}
+@media (max-width:600px){.tab{font-size:12px;padding:8px 12px}.chan p{display:none}.chan a{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<div class="khung">
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-ban="phan-khu">Thời Đại &amp; Hưng Thịnh</button>
+    <button class="tab" data-ban="tong-mat-bang">Tổng mặt bằng</button>
+    <button class="tab" data-ban="tien-ich">Tiện ích</button>
+  </div>
+  <div class="vung">
+    <div class="dang-tai">Đang tải bản đồ…</div>
+    <div id="ban-do"></div>
+    <div class="muc-zoom" id="muc-zoom">Toàn cảnh</div>
+    <div class="cong-cu">
+      <button id="phong-to" aria-label="Phóng to">+</button>
+      <button id="thu-nho" aria-label="Thu nhỏ">−</button>
+      <button id="toan-canh" aria-label="Về toàn cảnh"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></button>
+      <button id="toan-man" aria-label="Toàn màn hình"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+    </div>
+    <div class="goi-y" id="goi-y"><b>Phóng to tới từng lô</b>Chụm/mở 2 ngón tay hoặc cuộn chuột để phóng to · kéo để di chuyển · chạm 2 lần để zoom nhanh</div>
+  </div>
+  <div class="chan">
+    <p>Thấy lô ưng ý? Gửi mã lô để nhận giá &amp; chính sách mới nhất.</p>
+    <a href="https://zalo.me/0941341399" target="_blank" rel="noopener">Hỏi giá lô · Zalo 0941 341 399</a>
+  </div>
+</div>
+<script>
+var nguon = {"phan-khu":"tiles/phan-khu.dzi","tong-mat-bang":"tiles/tong-mat-bang.dzi","tien-ich":"tiles/tien-ich.dzi"};
+var v = OpenSeadragon({
+  id: "ban-do",
+  tileSources: nguon["phan-khu"],
+  showNavigationControl: false,
+  showNavigator: false,
+  maxZoomPixelRatio: 2.5,
+  minZoomImageRatio: 0.8,
+  visibilityRatio: 0.6,
+  constrainDuringPan: true,
+  animationTime: 0.9,
+  springStiffness: 8,
+  zoomPerScroll: 1.4,
+  gestureSettingsMouse: {clickToZoom: false, dblClickToZoom: true},
+  gestureSettingsTouch: {pinchRotate: false, dblClickToZoom: true},
+  crossOriginPolicy: false
+});
+var goiY = document.getElementById('goi-y'), mz = document.getElementById('muc-zoom');
+v.addHandler('open', function(){ document.querySelector('.dang-tai').style.display='none'; });
+v.addHandler('canvas-drag', anGoiY); v.addHandler('canvas-scroll', anGoiY); v.addHandler('canvas-pinch', anGoiY);
+setTimeout(anGoiY, 4500);
+function anGoiY(){ goiY.classList.add('an'); }
+v.addHandler('zoom', function(){
+  var r = v.viewport.getZoom(true) / v.viewport.getHomeZoom();
+  mz.textContent = r < 1.15 ? 'Toàn cảnh' : 'Phóng to ×' + r.toFixed(1);
+});
+document.getElementById('phong-to').onclick = function(){ v.viewport.zoomBy(1.8); anGoiY(); };
+document.getElementById('thu-nho').onclick = function(){ v.viewport.zoomBy(1/1.8); };
+document.getElementById('toan-canh').onclick = function(){ v.viewport.goHome(); };
+document.getElementById('toan-man').onclick = function(){ v.setFullScreen(!v.isFullPage()); };
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick = function(){
+    if (t.classList.contains('on')) return;
+    document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
+    t.classList.add('on');
+    v.open(nguon[t.dataset.ban]);
+  };
+});
+</script>
+</body>
+</html>
