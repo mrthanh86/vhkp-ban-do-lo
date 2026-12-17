@@ -40,6 +40,7 @@ html,body{height:100%;background:#1C2E22;font-family:'Montserrat',sans-serif;col
 <body>
 <div class="khung">
   <div class="tabs" role="tablist">
+    <button class="tab" data-ban="gia-tung-can">Giá từng căn</button>
     <button class="tab on" data-ban="phan-khu">Thời Đại &amp; Hưng Thịnh</button>
     <button class="tab" data-ban="tong-mat-bang">Tổng mặt bằng</button>
     <button class="tab" data-ban="tien-ich">Tiện ích</button>
@@ -65,7 +66,7 @@ html,body{height:100%;background:#1C2E22;font-family:'Montserrat',sans-serif;col
 <script>
 if (window.self !== window.top) document.body.classList.add("nhung");
 document.getElementById("cham").onclick = function(){ document.body.classList.remove("nhung"); };
-var nguon = {"phan-khu":"tiles/phan-khu.dzi","tong-mat-bang":"tiles/tong-mat-bang.dzi","tien-ich":"tiles/tien-ich.dzi"};
+var nguon = {"gia-tung-can":"tiles/gia-tung-can.dzi","phan-khu":"tiles/phan-khu.dzi","tong-mat-bang":"tiles/tong-mat-bang.dzi","tien-ich":"tiles/tien-ich.dzi"};
 var v = OpenSeadragon({
   id: "ban-do",
   tileSources: nguon["phan-khu"],
