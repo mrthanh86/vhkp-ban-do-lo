@@ -71,6 +71,16 @@ var css=`
 #xemtrong .tb button{font:600 15px Montserrat,sans-serif;color:#fff;background:#33473A;border:0;border-radius:30px;min-height:44px;padding:0 20px;cursor:pointer}#xemtrong .tb button:hover{background:#C8573B}
 #xemtrong iframe{flex:1;width:100%;border:0;display:block;background:#FAF7F2}
 #ti-them{display:none}
+#GROUP322{display:none!important}#GROUP319,#GROUP321{height:auto!important}#GROUP319>.ladi-group,#GROUP321>.ladi-group{height:auto!important}#GROUP323{z-index:3}#GROUP321>.ladi-group>*:not(#pk){display:none!important}
+#pk{font-family:Montserrat,sans-serif;color:#22261F;line-height:1.5;width:100%}@media (max-width:767px){#pk{width:380px}}#pk *{box-sizing:border-box;margin:0;padding:0}
+#pk .mo{border-top:1px solid #E1D9CC;padding:20px 0 22px;display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:baseline}
+#pk .mo h3{font-weight:500;font-size:22px;line-height:1.25}#pk .mo b{font-weight:300;font-size:32px;line-height:1.1;color:#C8573B;white-space:nowrap}
+#pk .mo p{grid-column:1/-1;font-size:15px;color:#5C6057;margin-top:6px}
+#pk .dang{font-size:15px;font-weight:600;color:#41784E;margin-bottom:14px}
+#pk .khac{border-top:1px solid #E1D9CC;padding-top:18px;font-size:15px;color:#5C6057}#pk .khac strong{font-weight:600;color:#22261F}
+@media (min-width:768px){#GROUP323{left:0!important}#GROUP323,#BOX97,#IMAGE98,#IMAGE98>.ladi-image,#IMAGE98>.ladi-image>.ladi-image-background{width:1124px!important;height:480px!important}
+#IMAGE98>.ladi-image>.ladi-image-background{top:0!important;left:0!important;background-size:cover!important;background-image:url("https://mrthanh86.github.io/vhkp-ban-do-lo/web/gia-rong.webp")!important}
+#BUTTON99{left:411px!important;top:212px!important}#PARAGRAPH102{left:248px!important;top:430px!important}}
 @media (max-width:767px){#SECTION5.gon{overflow:hidden}#SECTION5.gon #ti-them{display:flex;position:absolute;left:0;right:0;bottom:0;height:150px;z-index:5;align-items:flex-end;justify-content:center;padding-bottom:34px;background:linear-gradient(180deg,rgba(250,247,242,0),#FAF7F2 58%)}#ti-them button{font:600 15px Montserrat,sans-serif;color:#1C2E22;background:#fff;border:1px solid #1C2E22;border-radius:40px;min-height:50px;padding:0 28px}}
 #SECTION6.moi{height:auto!important}#SECTION6.moi>.ladi-container{display:none!important}
 #mn6{position:relative;z-index:1;padding:84px 0 92px;color:#22261F}
@@ -153,8 +163,13 @@ var va=document.createElement('div');va.id='vanh';var ct=S1.querySelector('.ladi
 if(S2){var tc=document.createElement('div');tc.id='toan';tc.innerHTML='<picture><source media="(max-width:767px)" srcset="'+A+'td-lka10g-v.webp"><img src="'+A+'toan-canh.webp" width="2200" height="836" alt="Dãy shophouse phân khu Thời Đại"></picture>';S2.after(tc)}
 /* chiều cao các khối LadiPage là số cứng, nên bỏ bớt phần nào thì co lại theo phần còn lại */
 function co(sec,cuoi,dem){var a=E(cuoi);if(!sec||!a)return;var t=sec.getBoundingClientRect().top,b=a.getBoundingClientRect().bottom;if(b>t)sec.style.setProperty('height',Math.round(b-t+dem)+'px','important')}
+var P=E('GROUP321'),pk=null;
+if(P&&P.firstElementChild){pk=document.createElement('div');pk.id='pk';pk.innerHTML='<p class="dang">Đang mở bán 2 phân khu</p><div class="mo"><h3>Thời Đại</h3><b>535 căn</b><p>334 liền kề, 201 shophouse. Kiến trúc hiện đại.</p></div><div class="mo"><h3>Hưng Thịnh</h3><b>675 căn</b><p>523 liền kề, 139 shophouse, 13 biệt thự. Tân cổ điển.</p></div><p class="khac"><strong>5 phân khu còn lại:</strong> Vinh Hoa, Phú Quý, Lam Viên, Văn Hiến, Cát Tường.</p>';P.firstElementChild.appendChild(pk)}
+/* đẩy bản đồ giá lên sát phần trên, vì danh sách 8 mạch nguồn và 4 đại lộ đã bỏ */
+function matBang(d){var g=E('GROUP323');if(!g||!pk||!S4)return;g.style.removeProperty('top');var duoi=Math.max(pk.getBoundingClientRect().bottom,E('IMAGE51').getBoundingClientRect().bottom),ht=g.getBoundingClientRect().top;
+ g.style.setProperty('top',Math.round(parseFloat(getComputedStyle(g).top)+duoi+(d?32:44)-ht)+'px','important');co(S4,'IMAGE98',d?56:96)}
 var mo5=false;
-function coLai(){var d=innerWidth<768;co(S2,'GROUP299',d?44:56);co(S7,'GROUP385',d?60:96);
+function coLai(){var d=innerWidth<768;matBang(d);co(S2,'GROUP299',d?44:56);co(S7,'GROUP385',d?60:96);
  if(S5){if(d&&!mo5){var g=[].map.call(S5.querySelectorAll('[id^=IMAGE]'),function(x){return x.getBoundingClientRect()}).filter(function(x){return x.width>120&&x.width<230}),t=S5.getBoundingClientRect().top;
   if(g.length>6){var y=g.map(function(x){return x.top-t}).sort(function(a,b){return a-b});S5.classList.add('gon');S5.style.setProperty('height',Math.round(y[4]+40)+'px','important')}}
   else{S5.classList.remove('gon');S5.style.removeProperty('height')}}}
