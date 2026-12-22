@@ -34,7 +34,7 @@ html,body{height:100%;background:#1C2E22;font-family:'Montserrat',sans-serif;col
 .cham span{background:#E98166;color:#fff;font-weight:700;font-size:14px;padding:12px 22px;border-radius:30px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
 .nhung .cham{display:flex}
 .dang-tai{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5C544C;font-size:14px;z-index:1}
-@media (max-width:600px){.tab{font-size:12px;padding:8px 12px}.chan p{display:none}.chan a{width:100%;text-align:center}}
+@media (max-width:600px){.tab{font-size:12px;padding:8px 12px}.chan p{display:none}.chan a{width:100%;text-align:center}.gia .chan{flex-direction:column}.gia .chan p{display:block;font-size:11px;text-align:center}}
 </style>
 </head>
 <body>
@@ -59,14 +59,14 @@ html,body{height:100%;background:#1C2E22;font-family:'Montserrat',sans-serif;col
     <div class="goi-y" id="goi-y"><b>Phóng to tới từng lô</b>Chụm/mở 2 ngón tay hoặc cuộn chuột để phóng to · kéo để di chuyển · chạm 2 lần để zoom nhanh</div>
   </div>
   <div class="chan">
-    <p>Thấy lô ưng ý? Gửi mã lô để nhận giá &amp; chính sách mới nhất.</p>
+    <p id="ghi-chu">Thấy lô ưng ý? Gửi mã lô để nhận giá &amp; chính sách mới nhất.</p>
     <a href="https://zalo.me/0941341399" target="_blank" rel="noopener">Nhận phiếu tính giá</a>
   </div>
 </div>
 <script>
 if (window.self !== window.top) document.body.classList.add("nhung");
 document.getElementById("cham").onclick = function(){ document.body.classList.remove("nhung"); };
-var nguon = {"gia-tung-can":"tiles/gia-tung-can.dzi","phan-khu":"tiles/phan-khu.dzi","tong-mat-bang":"tiles/tong-mat-bang.dzi","tien-ich":"tiles/tien-ich.dzi"};
+var nguon = {"gia-tung-can":"tiles/gia-tung-can-231226.dzi","phan-khu":"tiles/phan-khu.dzi","tong-mat-bang":"tiles/tong-mat-bang.dzi","tien-ich":"tiles/tien-ich.dzi"};
 var v = OpenSeadragon({
   id: "ban-do",
   tileSources: nguon["phan-khu"],
@@ -87,6 +87,8 @@ var goiY = document.getElementById('goi-y'), mz = document.getElementById('muc-z
 v.addHandler('open', function(){ document.querySelector('.dang-tai').style.display='none'; });
 v.addHandler('canvas-drag', anGoiY); v.addHandler('canvas-scroll', anGoiY); v.addHandler('canvas-pinch', anGoiY);
 setTimeout(anGoiY, 4500);
+var chuThuong = document.getElementById('ghi-chu').innerHTML;
+function ghiChu(b){ var g = b==='gia-tung-can'; document.body.classList.toggle('gia', g); document.getElementById('ghi-chu').innerHTML = g ? 'Giá dự kiến để tham khảo (tỷ đồng/căn), chưa phải giá chính thức của chủ đầu tư. Mặt bằng chung cư là hình minh hoạ. Cập nhật 23/12/2026.' : chuThuong; }
 function anGoiY(){ goiY.classList.add('an'); }
 v.addHandler('zoom', function(){
   var r = v.viewport.getZoom(true) / v.viewport.getHomeZoom();
@@ -97,13 +99,13 @@ document.getElementById('thu-nho').onclick = function(){ v.viewport.zoomBy(1/1.8
 document.getElementById('toan-canh').onclick = function(){ v.viewport.goHome(); };
 document.getElementById('toan-man').onclick = function(){ v.setFullScreen(!v.isFullPage()); };
 var dau = (location.hash||'').replace('#','');
-if (nguon[dau]) { document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on', x.dataset.ban===dau); }); v.open(nguon[dau]); }
+if (nguon[dau]) { document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on', x.dataset.ban===dau); }); v.open(nguon[dau]); ghiChu(dau); }
 document.querySelectorAll('.tab').forEach(function(t){
   t.onclick = function(){
     if (t.classList.contains('on')) return;
     document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
     t.classList.add('on');
-    v.open(nguon[t.dataset.ban]);
+    v.open(nguon[t.dataset.ban]); ghiChu(t.dataset.ban);
   };
 });
 </script>
