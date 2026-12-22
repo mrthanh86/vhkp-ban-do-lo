@@ -31,9 +31,8 @@ h1 em{display:block;text-transform:none;color:var(--camd);font-weight:300;letter
 .loc button[aria-pressed=true]{background:var(--xanh);border-color:var(--xanh);color:#fff}
 .luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px}
 .the{text-align:left;display:flex;flex-direction:column;justify-content:flex-start;width:100%}
-.the .anh{width:100%;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#EDE7DC}
+.the .anh{width:100%;aspect-ratio:.985;border-radius:6px;overflow:hidden;background:#EDE7DC}
 .the .anh img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.the .anh.ve img{object-fit:contain;background:#fff}
 .the:hover .anh img{transform:scale(1.04)}
 .the small{display:block;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--camd)}
 .the strong{display:block;font-size:17px;font-weight:600;line-height:1.35;margin-top:2px}
@@ -44,15 +43,15 @@ h1 em{display:block;text-transform:none;color:var(--camd);font-weight:300;letter
 .xem .than{padding-top:22px}
 .lui{font-weight:600;font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--la)}
 .lui:hover{color:var(--camd)}
-.khung{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:36px;margin-top:8px;align-items:start}
+.khung{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);gap:36px;margin-top:8px;align-items:start}
 .hinh{background:#fff;border-radius:8px;position:relative;overflow:hidden;touch-action:pan-y}
 .hinh>button.to{display:block;width:100%;height:min(68vh,640px);cursor:zoom-in}
 .hinh img#anh{width:100%;height:100%;object-fit:contain;padding:14px}
-.hinh.phoi>button.to{height:auto;aspect-ratio:16/10}.hinh.phoi img#anh{object-fit:cover;padding:0}
+.hinh.phoi>button.to{height:auto;aspect-ratio:.985;max-height:min(74vh,660px)}.hinh.phoi img#anh{object-fit:cover;padding:0}
 .mui{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(28,46,34,.86);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
 .mui:hover{background:var(--camd)}.mui.t{left:10px}.mui.p{right:10px}
 .phong{position:absolute;right:12px;top:12px;background:rgba(28,46,34,.86);color:#fff;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:20px;pointer-events:none}
-.tang{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.tang{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding:3px}
 .tang::-webkit-scrollbar{display:none}
 .tang button{flex:1 0 auto;min-height:46px;padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--vien);font-weight:600;font-size:14px;white-space:nowrap}
 .tang button[aria-selected=true]{background:var(--camd);border-color:var(--camd);color:#fff}
@@ -67,6 +66,8 @@ h1 em{display:block;text-transform:none;color:var(--camd);font-weight:300;letter
 .cn button[aria-current=true]{background:#F6DDD4}
 .nut{display:flex;align-items:center;justify-content:center;margin-top:20px;background:var(--camd);color:#fff;font-weight:700;font-size:15px;border-radius:40px;min-height:52px;padding:12px 26px}
 .nut:hover{background:#B0472D}
+.chep{font-size:14px;color:var(--la);font-weight:600;margin-top:10px;min-height:21px;text-align:center}
+.nhung .dau{display:none}.nhung .than{padding-top:26px}.nhung.xem .than{padding-top:10px}
 .nho{font-size:13px;color:var(--mo);margin-top:14px}
 .khac{display:flex;justify-content:space-between;gap:12px;margin-top:36px;border-top:1px solid var(--vien);padding-top:18px}
 .khac button{font-weight:600;font-size:14px;min-height:44px;color:var(--la);text-align:left}.khac button:last-child{text-align:right}
@@ -75,7 +76,7 @@ h1 em{display:block;text-transform:none;color:var(--camd);font-weight:300;letter
 #phong.on{display:block}
 #phong .osd{position:absolute;inset:0}
 #phong button{position:absolute;right:14px;top:14px;z-index:3;background:var(--xanh);color:#fff;font-weight:600;font-size:14px;border-radius:30px;min-height:46px;padding:0 20px}
-@media (max-width:900px){.luoi{grid-template-columns:1fr 1fr;gap:24px 14px}.khung{grid-template-columns:minmax(0,1fr);gap:20px}.hinh>button.to{height:min(58vh,520px)}}
+@media (max-width:900px){.mui{display:none}.luoi{grid-template-columns:1fr 1fr;gap:24px 14px}.khung{grid-template-columns:minmax(0,1fr);gap:20px}.hinh>button.to{height:min(58vh,520px)}}
 @media (max-width:480px){.loc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}.loc::-webkit-scrollbar{display:none}.loc button{flex:none}.than{padding:30px 16px 110px}.the strong{font-size:15px}.the span{font-size:13px}.dau img{height:28px}.so b{font-size:17px}.tang button{padding:8px 13px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -93,8 +94,8 @@ h1 em{display:block;text-transform:none;color:var(--camd);font-weight:300;letter
     <button class="lui" id="lui">← Tất cả mẫu nhà</button>
     <div class="khung">
       <div>
-        <div class="hinh" id="hinh"><button class="to" id="to" aria-label="Phóng to hình"><img id="anh" alt=""></button><button class="mui t" id="truoc" aria-label="Hình trước">‹</button><button class="mui p" id="sau" aria-label="Hình sau">›</button><span class="phong">Chạm để phóng to</span></div>
         <div class="tang" id="tang" role="tablist"></div>
+        <div class="hinh" id="hinh"><button class="to" id="to" aria-label="Phóng to hình"><img id="anh" alt=""></button><button class="mui t" id="truoc" aria-label="Hình trước">‹</button><button class="mui p" id="sau" aria-label="Hình sau">›</button><span class="phong">Phóng to</span></div>
       </div>
       <div class="tt" id="tt"></div>
     </div>
@@ -106,7 +107,7 @@ h1 em{display:block;text-transform:none;color:var(--camd);font-weight:300;letter
 var M=[
 {m:'td-lka11',k:'td',l:'lk',t:'Liền kề 60 m²',c:'LKA.11',d:'60 m²',r:'5 × 12 m',s:'241,2 m²',f:['Phòng khách, bếp + ăn, WC','Phòng ngủ master, phòng làm việc, WC','2 phòng ngủ, WC','Phòng ngủ, sinh hoạt chung, WC','Không gian đa năng, giặt, sân']},
 {m:'td-lkb6h',k:'td',l:'lk',t:'Liền kề xẻ khe 120 m²',c:'LKB.6-H',d:'120 m²',r:'10 × 12 m',s:'299,7 m²',f:['Phòng khách, bếp + ăn, WC, sân vườn bên nhà','Phòng ngủ master, phòng làm việc, WC, ban công','2 phòng ngủ, WC, ban công','Phòng ngủ, sinh hoạt chung, WC, ban công','Không gian đa năng, giặt, sân']},
-{m:'td-lka10g',k:'td',l:'lk',a:'2',t:'Căn góc 88 m²',c:'LKA.10B-G',d:'88 m²',r:'Lô góc vát',s:'326,8 m²',f:['Mặt bằng kinh doanh, WC','Mặt bằng kinh doanh, WC','Phòng khách, bếp, phòng ăn, WC, sân','2 phòng ngủ, 2 WC, ban công','Không gian đa năng, giặt, sân']},
+{m:'td-lka10g',k:'td',l:'lk',t:'Căn góc 88 m²',c:'LKA.10B-G',d:'88 m²',r:'Lô góc vát',s:'326,8 m²',f:['Mặt bằng kinh doanh, WC','Mặt bằng kinh doanh, WC','Phòng khách, bếp, phòng ăn, WC, sân','2 phòng ngủ, 2 WC, ban công','Không gian đa năng, giặt, sân']},
 {m:'td-sha11',k:'td',l:'sh',t:'Shophouse 60 m²',c:'SHA.11',d:'60 m²',r:'5 × 12 m',s:'239,2 m²',f:['Quán café, WC','Phòng khách, bếp, ăn, WC, ban công','Phòng ngủ master, phòng làm việc, WC','2 phòng ngủ, WC, logia','Không gian đa năng, giặt, logia, sân']},
 {m:'td-shb6h',k:'td',l:'sh',t:'Shophouse xẻ khe 114 m²',c:'SHB.6-HA',d:'114 m²',r:'9,5 × 12 m',s:'307,3 m²',f:['Lễ tân + café, WC, sân vườn bên nhà','Spa, WC','Phòng ngủ master, phòng ngủ, WC','2 phòng ngủ, WC','Không gian đa năng, giặt + phơi, sân']},
 {m:'td-shd9',k:'td',l:'sh',t:'Shophouse 2 mặt tiền 91,5 m²',c:'SHD.9',d:'91,5 m²',r:'6 × 15,2 m',s:'440,3 m²',f:['Cửa hàng thời trang, WC','2 văn phòng, kho, WC','Phòng ngủ master, phòng ngủ, 2 WC, logia','Phòng ngủ master, phòng ngủ, 2 WC, logia','Phòng gym, yoga, giặt, sân']},
@@ -118,10 +119,12 @@ var M=[
 {m:'ht-shc6',k:'ht',l:'sh',t:'Shophouse 108 m²',c:'SHC.6',d:'108 m²',r:'6 × 18 m',s:'454,7 m²',f:['Nhà hàng, WC','Phòng khách, bếp + ăn, kho, WC, ban công','Phòng ngủ master, phòng ngủ, 2 WC, sân','2 phòng ngủ, 2 WC, ban công','Phòng gym, giặt, sân vườn']},
 {m:'ht-sl1',k:'ht',l:'bt',t:'Biệt thự song lập',c:'SL1',d:'~186 m²',r:'9 × 20,9 m',s:'533 m²',f:['Phòng khách, bếp, phòng ăn, WC, sân vườn','Phòng ngủ master, phòng ngủ, 2 WC','2 phòng ngủ, 2 WC','Không gian giải trí, kho kỹ thuật, WC','']}
 ];
-var ten=function(x,z){return 'anh/'+x.m+((z==='pc'||z==='nho')&&x.a?x.a:'')+'-'+z+'.webp'};
+var ten=function(x,z){return 'anh/'+x.m+'-'+({pc:'v',nho:'vn'}[z]||z)+'.webp'};
 var nb=function(t){return t.replace(/ (m²|m|×|mặt)(?= |$)/g,'\u00a0$1').replace(/× /g,'×\u00a0')};
 var PK={td:'Thời Đại',ht:'Hưng Thịnh'};
 var L=[['tat','Tất cả'],['td-lk','Liền kề Thời Đại'],['td-sh','Shophouse Thời Đại'],['ht-lk','Liền kề Hưng Thịnh'],['ht-sh','Shophouse Hưng Thịnh'],['ht-bt','Biệt thự']];
+var tuDS=false,nhung=window.self!==window.top;if(nhung)document.body.classList.add('nhung');
+function bao(){if(nhung)parent.postMessage({mauNha:1,sau:cur&&tuDS?1:0},'*')}
 var $=function(i){return document.getElementById(i)},loc='tat',cur=null,h=1,osd=null;
 function ds(){return M.filter(function(x){return loc==='tat'||(x.k+'-'+x.l)===loc})}
 function hinh(x){var a=[['pc','Phối cảnh']];for(var i=1;i<=5;i++)a.push(['t'+i,x.l==='bt'&&i===5?'Mái':'Tầng '+i]);a.push(['mt','Mặt đứng']);return a}
@@ -132,24 +135,24 @@ function veDS(){
 function mo(i){cur=M.find(function(x){return x.m===i});if(!cur)return ve();document.body.classList.add('xem');
   var a=hinh(cur);h=a.findIndex(function(z){return z[0]==='t1'});
   $('tang').innerHTML=a.map(function(z,j){return '<button role="tab" data-h="'+j+'">'+z[1]+'</button>'}).join('');
-  $('tt').innerHTML='<small>'+PK[cur.k]+', mẫu '+cur.c+'</small><h2>'+cur.t+'</h2><div class="so"><div><b>'+cur.d+'</b><i>Đất'+(cur.l==='bt'?' mỗi căn':'')+'</i></div><div><b>'+cur.r+'</b><i>Rộng × sâu</i></div><div><b>'+cur.s+'</b><i>Tổng sàn'+(cur.l==='bt'?' mỗi căn':'')+'</i></div></div><ul class="cn">'+cur.f.map(function(t,j){return t?'<li><button data-t="t'+(j+1)+'"><b>Tầng '+(j+1)+'</b><span>'+t+'</span></button></li>':''}).join('')+'</ul><a class="nut" href="https://zalo.me/0941341399" target="_blank" rel="noopener">Nhận phiếu tính giá mẫu này</a><p class="nho">Bản vẽ của chủ đầu tư, nội thất mang tính minh hoạ. Kích thước chính thức theo hợp đồng mua bán.</p>';
+  $('tt').innerHTML='<small>'+PK[cur.k]+', mẫu '+cur.c+'</small><h2>'+cur.t+'</h2><div class="so"><div><b>'+cur.d+'</b><i>Đất'+(cur.l==='bt'?' mỗi căn':'')+'</i></div><div><b>'+cur.r+'</b><i>Rộng × sâu</i></div><div><b>'+cur.s+'</b><i>Tổng sàn'+(cur.l==='bt'?' mỗi căn':'')+'</i></div></div><ul class="cn">'+cur.f.map(function(t,j){return t?'<li><button data-t="t'+(j+1)+'"><b>Tầng '+(j+1)+'</b><span>'+t+'</span></button></li>':''}).join('')+'</ul><a class="nut" href="https://zalo.me/0941341399" target="_blank" rel="noopener" id="zalo">Nhận phiếu tính giá mẫu này</a><p class="chep" id="chep" aria-live="polite"></p><p class="nho">Bản vẽ của chủ đầu tư, nội thất mang tính minh hoạ. Tổng sàn ở đây tính theo mẫu thiết kế. Diện tích từng căn ghi trong phiếu tính giá và hợp đồng mua bán.</p>';
   if(cur.m==='td-lka10g')$('tt').querySelectorAll('.so i')[1].textContent='Hình dáng lô';
   var n=M.indexOf(cur),p=M[(n+12)%13],q=M[(n+1)%13];$('mtruoc').innerHTML='← '+p.t+' '+PK[p.k];$('mtruoc').dataset.m=p.m;$('msau').innerHTML=q.t+' '+PK[q.k]+' →';$('msau').dataset.m=q.m;
-  doi(h);scrollTo(0,0)}
+  doi(h);scrollTo(0,0);bao()}
 function doi(j){var a=hinh(cur);h=(j+a.length)%a.length;var z=a[h];$('hinh').classList.toggle('phoi',z[0]==='pc');$('anh').src=ten(cur,z[0]);$('anh').alt=cur.t+' '+PK[cur.k]+', '+z[1];
   $('tang').querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-selected',i===h);if(i===h){var g=$('tang');g.scrollTo({left:b.offsetLeft-g.offsetLeft-(g.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}});
   $('tt').querySelectorAll('.cn button').forEach(function(b){b.setAttribute('aria-current',b.dataset.t===z[0])});
   [h+1,h-1].forEach(function(i){var n=a[(i+a.length)%a.length];new Image().src=ten(cur,n[0])})}
-function ve(){document.body.classList.remove('xem');cur=null;veDS()}
+function ve(){document.body.classList.remove('xem');cur=null;tuDS=false;veDS();bao()}
 function duong(){var s=location.hash.slice(1);if(M.some(function(x){return x.m===s}))mo(s);else{if(L.some(function(o){return o[0]===s}))loc=s;ve()}}
 addEventListener('hashchange',duong);
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.l){loc=b.dataset.l;history.replaceState(null,'','#'+loc);veDS()}
-  else if(b.dataset.m)location.hash=b.dataset.m;
+  else if(b.dataset.m){if(cur){history.replaceState(null,'','#'+b.dataset.m);duong()}else{tuDS=true;location.hash=b.dataset.m}}
   else if(b.dataset.h)doi(+b.dataset.h);
   else if(b.dataset.t)doi(hinh(cur).findIndex(function(z){return z[0]===b.dataset.t}));
   else if(b.id==='truoc')doi(h-1);else if(b.id==='sau')doi(h+1);
-  else if(b.id==='lui')location.hash=loc;
+  else if(b.id==='lui'){if(tuDS)history.back();else{history.replaceState(null,'','#'+loc);duong()}}
   else if(b.id==='to')phongTo();else if(b.id==='dong')dong()});
 addEventListener('keydown',function(e){if($('phong').classList.contains('on')){if(e.key==='Escape')dong();return}if(!cur)return;if(e.key==='ArrowLeft')doi(h-1);if(e.key==='ArrowRight')doi(h+1)});
 var x0=null,y0=0,vuot=0;$('hinh').addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
@@ -158,6 +161,9 @@ function phongTo(){if(Date.now()-vuot<400)return;var src=$('anh').src;$('phong')
   function chay(){if(osd)osd.destroy();osd=OpenSeadragon({id:'osd',tileSources:{type:'image',url:src,buildPyramid:false},showNavigationControl:false,maxZoomPixelRatio:4,visibilityRatio:.6,gestureSettingsMouse:{clickToZoom:true,dblClickToZoom:true},gestureSettingsTouch:{pinchRotate:false,dblClickToZoom:true}})}
   if(window.OpenSeadragon)chay();else{var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/openseadragon@4.1.1/build/openseadragon/openseadragon.min.js';s.onload=chay;document.head.appendChild(s)}}
 function dong(){$('phong').classList.remove('on');if(osd){osd.destroy();osd=null}$('to').focus()}
+// Zalo không nhận sẵn nội dung qua link, nên chép sẵn câu hỏi để khách chỉ việc dán
+document.addEventListener('click',function(e){if(!e.target.closest('#zalo')||!cur)return;var t='Tôi quan tâm '+cur.t+' '+PK[cur.k]+' (mẫu '+cur.c+'), Vinhomes King Park. Gửi giúp tôi phiếu tính giá.';
+  try{navigator.clipboard.writeText(t).then(function(){$('chep').textContent='Đã chép sẵn lời nhắn, anh/chị chỉ cần dán vào Zalo.'}).catch(function(){})}catch(x){}});
 duong();
 </script>
 </body>
