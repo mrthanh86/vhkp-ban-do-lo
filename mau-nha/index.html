@@ -106,7 +106,7 @@ h1 em{display:block;text-transform:none;color:var(--camd);font-weight:300;letter
 var M=[
 {m:'td-lka11',k:'td',l:'lk',t:'Liền kề 60 m²',c:'LKA.11',d:'60 m²',r:'5 × 12 m',s:'241,2 m²',f:['Phòng khách, bếp + ăn, WC','Phòng ngủ master, phòng làm việc, WC','2 phòng ngủ, WC','Phòng ngủ, sinh hoạt chung, WC','Không gian đa năng, giặt, sân']},
 {m:'td-lkb6h',k:'td',l:'lk',t:'Liền kề xẻ khe 120 m²',c:'LKB.6-H',d:'120 m²',r:'10 × 12 m',s:'299,7 m²',f:['Phòng khách, bếp + ăn, WC, sân vườn bên nhà','Phòng ngủ master, phòng làm việc, WC, ban công','2 phòng ngủ, WC, ban công','Phòng ngủ, sinh hoạt chung, WC, ban công','Không gian đa năng, giặt, sân']},
-{m:'td-lka10g',k:'td',l:'lk',t:'Căn góc 88 m²',c:'LKA.10B-G',d:'88 m²',r:'Lô góc vát',s:'326,8 m²',f:['Mặt bằng kinh doanh, WC','Mặt bằng kinh doanh, WC','Phòng khách, bếp, phòng ăn, WC, sân','2 phòng ngủ, 2 WC, ban công','Không gian đa năng, giặt, sân']},
+{m:'td-lka10g',k:'td',l:'lk',a:'2',t:'Căn góc 88 m²',c:'LKA.10B-G',d:'88 m²',r:'Lô góc vát',s:'326,8 m²',f:['Mặt bằng kinh doanh, WC','Mặt bằng kinh doanh, WC','Phòng khách, bếp, phòng ăn, WC, sân','2 phòng ngủ, 2 WC, ban công','Không gian đa năng, giặt, sân']},
 {m:'td-sha11',k:'td',l:'sh',t:'Shophouse 60 m²',c:'SHA.11',d:'60 m²',r:'5 × 12 m',s:'239,2 m²',f:['Quán café, WC','Phòng khách, bếp, ăn, WC, ban công','Phòng ngủ master, phòng làm việc, WC','2 phòng ngủ, WC, logia','Không gian đa năng, giặt, logia, sân']},
 {m:'td-shb6h',k:'td',l:'sh',t:'Shophouse xẻ khe 114 m²',c:'SHB.6-HA',d:'114 m²',r:'9,5 × 12 m',s:'307,3 m²',f:['Lễ tân + café, WC, sân vườn bên nhà','Spa, WC','Phòng ngủ master, phòng ngủ, WC','2 phòng ngủ, WC','Không gian đa năng, giặt + phơi, sân']},
 {m:'td-shd9',k:'td',l:'sh',t:'Shophouse 2 mặt tiền 91,5 m²',c:'SHD.9',d:'91,5 m²',r:'6 × 15,2 m',s:'440,3 m²',f:['Cửa hàng thời trang, WC','2 văn phòng, kho, WC','Phòng ngủ master, phòng ngủ, 2 WC, logia','Phòng ngủ master, phòng ngủ, 2 WC, logia','Phòng gym, yoga, giặt, sân']},
@@ -118,15 +118,16 @@ var M=[
 {m:'ht-shc6',k:'ht',l:'sh',t:'Shophouse 108 m²',c:'SHC.6',d:'108 m²',r:'6 × 18 m',s:'454,7 m²',f:['Nhà hàng, WC','Phòng khách, bếp + ăn, kho, WC, ban công','Phòng ngủ master, phòng ngủ, 2 WC, sân','2 phòng ngủ, 2 WC, ban công','Phòng gym, giặt, sân vườn']},
 {m:'ht-sl1',k:'ht',l:'bt',t:'Biệt thự song lập',c:'SL1',d:'~186 m²',r:'9 × 20,9 m',s:'533 m²',f:['Phòng khách, bếp, phòng ăn, WC, sân vườn','Phòng ngủ master, phòng ngủ, 2 WC','2 phòng ngủ, 2 WC','Không gian giải trí, kho kỹ thuật, WC','']}
 ];
+var ten=function(x,z){return 'anh/'+x.m+((z==='pc'||z==='nho')&&x.a?x.a:'')+'-'+z+'.webp'};
 var nb=function(t){return t.replace(/ (m²|m|×|mặt)(?= |$)/g,'\u00a0$1').replace(/× /g,'×\u00a0')};
 var PK={td:'Thời Đại',ht:'Hưng Thịnh'};
 var L=[['tat','Tất cả'],['td-lk','Liền kề Thời Đại'],['td-sh','Shophouse Thời Đại'],['ht-lk','Liền kề Hưng Thịnh'],['ht-sh','Shophouse Hưng Thịnh'],['ht-bt','Biệt thự']];
 var $=function(i){return document.getElementById(i)},loc='tat',cur=null,h=1,osd=null;
 function ds(){return M.filter(function(x){return loc==='tat'||(x.k+'-'+x.l)===loc})}
-function hinh(x){var a=[['pc',x.v?'Mặt đứng':'Phối cảnh']];if(x.v)a=[];for(var i=1;i<=5;i++)a.push(['t'+i,x.l==='bt'&&i===5?'Mái':'Tầng '+i]);a.push(['mt','Mặt đứng']);return a}
+function hinh(x){var a=[['pc','Phối cảnh']];for(var i=1;i<=5;i++)a.push(['t'+i,x.l==='bt'&&i===5?'Mái':'Tầng '+i]);a.push(['mt','Mặt đứng']);return a}
 function veDS(){
   $('loc').innerHTML=L.map(function(o){return '<button data-l="'+o[0]+'" aria-pressed="'+(o[0]===loc)+'">'+o[1]+'</button>'}).join('');
-  $('luoi').innerHTML=ds().map(function(x){return '<button class="the" data-m="'+x.m+'"><div class="anh'+(x.v?' ve':'')+'"><img loading="lazy" src="anh/'+x.m+(x.v?'-mt':'-nho')+'.webp" alt="'+x.t+' '+PK[x.k]+'"></div><small>'+PK[x.k]+'</small><strong>'+nb(x.t)+'</strong><span>'+nb(x.r)+', tổng sàn '+nb(x.s)+'</span></button>'}).join('');
+  $('luoi').innerHTML=ds().map(function(x){return '<button class="the" data-m="'+x.m+'"><div class="anh"><img loading="lazy" src="'+ten(x,'nho')+'" alt="'+x.t+' '+PK[x.k]+'"></div><small>'+PK[x.k]+'</small><strong>'+nb(x.t)+'</strong><span>'+nb(x.r)+', tổng sàn '+nb(x.s)+'</span></button>'}).join('');
 }
 function mo(i){cur=M.find(function(x){return x.m===i});if(!cur)return ve();document.body.classList.add('xem');
   var a=hinh(cur);h=a.findIndex(function(z){return z[0]==='t1'});
@@ -135,10 +136,10 @@ function mo(i){cur=M.find(function(x){return x.m===i});if(!cur)return ve();docum
   if(cur.m==='td-lka10g')$('tt').querySelectorAll('.so i')[1].textContent='Hình dáng lô';
   var n=M.indexOf(cur),p=M[(n+12)%13],q=M[(n+1)%13];$('mtruoc').innerHTML='← '+p.t+' '+PK[p.k];$('mtruoc').dataset.m=p.m;$('msau').innerHTML=q.t+' '+PK[q.k]+' →';$('msau').dataset.m=q.m;
   doi(h);scrollTo(0,0)}
-function doi(j){var a=hinh(cur);h=(j+a.length)%a.length;var z=a[h];$('hinh').classList.toggle('phoi',z[0]==='pc');$('anh').src='anh/'+cur.m+'-'+z[0]+'.webp';$('anh').alt=cur.t+' '+PK[cur.k]+', '+z[1];
+function doi(j){var a=hinh(cur);h=(j+a.length)%a.length;var z=a[h];$('hinh').classList.toggle('phoi',z[0]==='pc');$('anh').src=ten(cur,z[0]);$('anh').alt=cur.t+' '+PK[cur.k]+', '+z[1];
   $('tang').querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-selected',i===h);if(i===h){var g=$('tang');g.scrollTo({left:b.offsetLeft-g.offsetLeft-(g.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}});
   $('tt').querySelectorAll('.cn button').forEach(function(b){b.setAttribute('aria-current',b.dataset.t===z[0])});
-  [h+1,h-1].forEach(function(i){var n=a[(i+a.length)%a.length];new Image().src='anh/'+cur.m+'-'+n[0]+'.webp'})}
+  [h+1,h-1].forEach(function(i){var n=a[(i+a.length)%a.length];new Image().src=ten(cur,n[0])})}
 function ve(){document.body.classList.remove('xem');cur=null;veDS()}
 function duong(){var s=location.hash.slice(1);if(M.some(function(x){return x.m===s}))mo(s);else{if(L.some(function(o){return o[0]===s}))loc=s;ve()}}
 addEventListener('hashchange',duong);
